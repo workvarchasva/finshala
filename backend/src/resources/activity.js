@@ -1,3 +1,4 @@
+// Legacy PostgreSQL activity writer retained; active routes use firestore-activity.js.
 import { pool } from "../database/pool.js";
 
 export async function logActivity({

@@ -1,3 +1,4 @@
+// Legacy PostgreSQL resource model retained; active routes use firestore.model.js.
 import { pool } from "../database/pool.js";
 import { toColumn } from "./validation.js";
 

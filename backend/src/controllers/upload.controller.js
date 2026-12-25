@@ -1,4 +1,4 @@
-import { logActivity } from "../resources/activity.js";
+import { logFirestoreActivity } from "../resources/firestore-activity.js";
 import { storeImage } from "../services/storage.service.js";
 import { AppError } from "../utils/app-error.js";
 
@@ -12,7 +12,7 @@ export async function uploadImage(request, response) {
   }
 
   const { url, storage } = await storeImage(request.body);
-  await logActivity({
+  await logFirestoreActivity({
     actorEmail: request.auth.user.email,
     action: "upload",
     entity: "Image",

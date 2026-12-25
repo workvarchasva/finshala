@@ -1,3 +1,4 @@
+// Legacy JWT middleware retained; active routes use require-firebase-auth.js.
 import { errors as joseErrors, jwtVerify } from "jose";
 import { findUserById } from "../models/user.model.js";
 import {

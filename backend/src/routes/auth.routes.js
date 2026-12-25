@@ -5,8 +5,8 @@ import {
   login,
   logout,
   register,
-} from "../controllers/auth.controller.js";
-import { requireAuth } from "../middleware/require-auth.js";
+} from "../controllers/firebase-auth.controller.js";
+import { requireFirebaseAuth } from "../middleware/require-firebase-auth.js";
 import { AppError } from "../utils/app-error.js";
 
 const authRateLimit = rateLimit({
@@ -29,7 +29,7 @@ const router = Router();
 
 router.post("/register", authRateLimit, register);
 router.post("/login", authRateLimit, login);
-router.get("/me", requireAuth, currentUser);
-router.post("/logout", requireAuth, logout);
+router.get("/me", requireFirebaseAuth, currentUser);
+router.post("/logout", requireFirebaseAuth, logout);
 
 export default router;

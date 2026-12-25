@@ -5,17 +5,20 @@ import {
   getUser,
   getUsers,
   updateUserAccount,
-} from "../controllers/admin.controller.js";
+} from "../controllers/firebase-admin.controller.js";
 import { createResourceController } from "../controllers/resource.controller.js";
 import { uploadImage } from "../controllers/upload.controller.js";
-import { requireAuth, requireRole } from "../middleware/require-auth.js";
+import {
+  requireFirebaseAuth,
+  requireFirebaseRole,
+} from "../middleware/require-firebase-auth.js";
 import { resourceDefinitions } from "../resources/definitions.js";
-import { createResourceModel } from "../resources/resource.model.js";
+import { createFirestoreResourceModel } from "../resources/firestore.model.js";
 import { acceptedImageTypes } from "../services/storage.service.js";
 
 const router = Router();
 
-router.use(requireAuth, requireRole("admin"));
+router.use(requireFirebaseAuth, requireFirebaseRole("admin"));
 
 router.post(
   "/uploads",
@@ -32,7 +35,7 @@ router.delete("/users/:id", deleteUserAccount);
 for (const [path, definition] of Object.entries(resourceDefinitions)) {
   const controller = createResourceController(
     definition,
-    createResourceModel(definition),
+    createFirestoreResourceModel(definition),
   );
   const resourceRouter = Router();
 

@@ -1,12 +1,12 @@
 import { rateLimit } from "express-rate-limit";
 import { Router } from "express";
 import { resourceDefinitions } from "../resources/definitions.js";
-import { createResourceModel } from "../resources/resource.model.js";
+import { createFirestoreResourceModel } from "../resources/firestore.model.js";
 import { validateFields } from "../resources/validation.js";
 import { AppError } from "../utils/app-error.js";
 
 const definition = resourceDefinitions.enquiries;
-const model = createResourceModel(definition);
+const model = createFirestoreResourceModel(definition);
 
 const enquiryRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000,

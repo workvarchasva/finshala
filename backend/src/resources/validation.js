@@ -139,7 +139,11 @@ export function validateFields(fields, body) {
 }
 
 export function parseId(value) {
-  if (typeof value !== "string" || !/^\d{1,18}$/.test(value)) {
+  if (
+    typeof value !== "string" ||
+    value.length > 128 ||
+    !/^[A-Za-z0-9_-]+$/.test(value)
+  ) {
     throw new AppError(400, "INVALID_ID", "The record id is invalid.");
   }
   return value;

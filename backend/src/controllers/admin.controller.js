@@ -1,3 +1,4 @@
+// Legacy PostgreSQL controller retained; active admin routes use firebase-admin.controller.js.
 import bcrypt from "bcryptjs";
 import {
   createUser,

@@ -1,3 +1,4 @@
+// Legacy PostgreSQL/JWT auth service retained for reference.
 import bcrypt from "bcryptjs";
 import { SignJWT } from "jose";
 import { createUser, findUserByEmail } from "../models/user.model.js";

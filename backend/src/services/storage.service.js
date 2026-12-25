@@ -26,6 +26,13 @@ export const acceptedImageTypes = imageTypes.map(({ type }) => type);
 function r2Config() {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL } = process.env;
   if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY || !R2_BUCKET || !R2_PUBLIC_URL) {
+    if (process.env.NODE_ENV === "production") {
+      throw new AppError(
+        500,
+        "STORAGE_CONFIGURATION_ERROR",
+        "Cloudflare R2 credentials must be configured for production uploads.",
+      );
+    }
     return null;
   }
   return { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL };

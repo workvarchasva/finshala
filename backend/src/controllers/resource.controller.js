@@ -1,4 +1,4 @@
-import { logActivity } from "../resources/activity.js";
+import { logFirestoreActivity } from "../resources/firestore-activity.js";
 import {
   parseId,
   parseListQuery,
@@ -14,7 +14,7 @@ export function createResourceController(definition, model) {
   }
 
   function record(request, action, item) {
-    return logActivity({
+    return logFirestoreActivity({
       actorEmail: request.auth.user.email,
       action,
       entity: label,

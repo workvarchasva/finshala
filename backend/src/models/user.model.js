@@ -1,3 +1,4 @@
+// Legacy PostgreSQL user model retained for the inactive JWT implementation.
 import { pool } from "../database/pool.js";
 
 export async function createUser({

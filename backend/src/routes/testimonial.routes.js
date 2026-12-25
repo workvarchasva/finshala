@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { cachePublic } from "../middleware/cache-public.js";
 import { resourceDefinitions } from "../resources/definitions.js";
-import { createResourceModel } from "../resources/resource.model.js";
+import { createFirestoreResourceModel } from "../resources/firestore.model.js";
 import { parseListQuery } from "../resources/validation.js";
 
-const model = createResourceModel(resourceDefinitions.testimonials);
+const model = createFirestoreResourceModel(resourceDefinitions.testimonials);
 const router = Router();
 
 router.use(cachePublic);

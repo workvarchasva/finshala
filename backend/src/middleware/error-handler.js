@@ -34,6 +34,49 @@ function normalizeError(error) {
     );
   }
 
+  if (
+    error.code === "auth/email-already-exists" ||
+    error.code === "auth/phone-number-already-exists"
+  ) {
+    return new AppError(
+      409,
+      "ACCOUNT_CONFLICT",
+      "An account with those details already exists.",
+    );
+  }
+
+  if (["auth/invalid-email", "auth/weak-password"].includes(error.code)) {
+    return new AppError(400, "INVALID_ACCOUNT_DETAILS", "The account details are invalid.");
+  }
+
+  if (error.code === "auth/user-not-found") {
+    return new AppError(404, "USER_NOT_FOUND", "User not found.");
+  }
+
+  if ([5, "not-found", "NOT_FOUND"].includes(error.code)) {
+    return new AppError(
+      500,
+      "FIRESTORE_DATABASE_NOT_FOUND",
+      "The configured Firestore database was not found. Create it or set FIRESTORE_DATABASE_ID to an existing database ID.",
+    );
+  }
+
+  if ([14, "unavailable", "UNAVAILABLE"].includes(error.code)) {
+    return new AppError(
+      503,
+      "FIRESTORE_UNAVAILABLE",
+      "Firebase services are temporarily unavailable.",
+    );
+  }
+
+  if ([7, "permission-denied", "PERMISSION_DENIED"].includes(error.code)) {
+    return new AppError(
+      500,
+      "FIREBASE_PERMISSION_ERROR",
+      "The Firebase service account does not have the required permissions.",
+    );
+  }
+
   if (error.code === "23503") {
     return new AppError(
       409,
@@ -62,7 +105,7 @@ function normalizeError(error) {
   }
 
   if (
-    error.code?.startsWith("08") ||
+    (typeof error.code === "string" && error.code.startsWith("08")) ||
     ["28P01", "3D000", "57P01", "57P02", "57P03"].includes(error.code) ||
     ["ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "ENOTFOUND"].includes(
       error.code,

@@ -1,3 +1,4 @@
+// Legacy PostgreSQL/JWT controller retained; active auth routes use firebase-auth.controller.js.
 import { revokeUserSessions } from "../models/user.model.js";
 import { authCookieName, getAuthCookieOptions } from "../config/security.js";
 import { logActivity } from "../resources/activity.js";
