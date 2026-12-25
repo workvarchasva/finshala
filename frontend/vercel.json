@@ -4,6 +4,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://finshala-backend.vercel.app/api/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/"
     }
   ]
 }
